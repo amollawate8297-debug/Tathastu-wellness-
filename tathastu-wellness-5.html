@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>तथास्तु वेलनेस सेंटर</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a3d1f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="तथास्तु" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Poppins", "Noto Sans Devanagari", sans-serif; background: linear-gradient(135deg, #f0faf5 0%, #e8f4ff 50%, #fff5f0 100%); min-height: 100vh; padding: 20px; }
+    .card { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.10); }
+    .header { background: linear-gradient(135deg, #0a3d1f 0%, #0d6efd 50%, #7c3aed 100%); padding: 28px 28px 28px; text-align: center; position: relative; }
+    .header::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 18px; background: #fff; border-radius: 18px 18px 0 0; }
+    .logo-img { width: 110px; height: 110px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.30)); mix-blend-mode: multiply; background: transparent; }
+    .header-title { font-family: "Noto Sans Devanagari", sans-serif; font-size: 2rem; font-weight: 900; background: linear-gradient(90deg, #ffe066, #fff, #ffd6e0, #c3f0ca); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1px; line-height: 1.2; }
+    .coach-info { margin-top: 8px; margin-bottom: 2px; }
+    .coach-name { color: #ffe066; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+    .coach-mobile { color: rgba(255,255,255,0.80); font-size: 0.78rem; letter-spacing: 1px; margin-top: 2px; }
+    .coach-mobile a { color: #90e0c0; text-decoration: none; font-weight: 600; }
+    
+    .body { padding: 28px 28px 36px; }
+    .section-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; margin-bottom: 18px; padding-bottom: 8px; border-bottom: 2px solid #e8f4ff; }
+    .section-title.customer { color: #0d6efd; }
+    .section-title.problem { color: #e03e7a; }
+    .section-title .icon { font-size: 1.3rem; }
+    
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field label { display: block; font-size: 0.74rem; font-weight: 600; color: #555; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field input { width: 100%; border: 1.5px solid #dde6f5; border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; font-family: "Poppins", sans-serif; color: #222; background: #f7faff; outline: none; }
+    .field input:focus { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13,110,253,0.10); background: #fff; }
+    
+    .problem-box { background: linear-gradient(135deg, #fff0f6 0%, #fdf4ff 100%); border: 1.5px solid #f9d0e6; border-radius: 16px; padding: 20px; margin-bottom: 28px; }
+    .problems-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .prob-check { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #f5c0d8; border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+    .prob-check:hover { border-color: #e03e7a; background: #fff5f9; }
+    .prob-check input[type="checkbox"] { display: none; }
+    .prob-check .checkmark { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #e03e7a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .prob-check input:checked ~ .checkmark { background: #e03e7a; border-color: #e03e7a; }
+    .prob-check input:checked ~ .checkmark::after { content: "✓"; color: #fff; font-size: 0.75rem; font-weight: 700; }
+    .prob-check .prob-label { font-size: 0.86rem; font-weight: 600; color: #444; }
+    
+    .any-problem-row { display: flex; gap: 10px; align-items: flex-start; margin-top: 4px; }
+    .any-problem-row .prob-label-inline { font-size: 0.82rem; font-weight: 700; color: #e03e7a; padding-top: 11px; white-space: nowrap; }
+    .any-problem-row input { flex: 1; border: 1.5px solid #f5c0d8; border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; background: #fff; outline: none; }
+    .any-problem-row input:focus { border-color: #e03e7a; box-shadow: 0 0 0 3px rgba(224,62,122,0.10); }
+    
+    .button-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+    .button-group.full { grid-template-columns: 1fr; }
+    
+    .submit-btn, .install-btn { padding: 15px; border: none; border-radius: 14px; color: #fff; font-size: 0.95rem; font-weight: 700; font-family: "Noto Sans Devanagari", "Poppins", sans-serif; cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s, transform 0.15s; }
+    .submit-btn { background: linear-gradient(135deg, #1a8f5c 0%, #0d6efd 60%, #7c3aed 100%); box-shadow: 0 4px 20px rgba(13,110,253,0.25); }
+    .install-btn { background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); box-shadow: 0 4px 20px rgba(255,107,107,0.25); display: none; }
+    .install-btn.show { display: block; }
+    .submit-btn:hover, .install-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    
+    .success-msg { display: none; text-align: center; background: linear-gradient(135deg, #e8fff4, #e8f4ff); border: 1.5px solid #a3e6c5; border-radius: 14px; padding: 18px; margin-top: 18px; font-size: 0.95rem; color: #1a8f5c; font-weight: 600; }
+    .whatsapp-link { display: inline-block; margin-top: 12px; background: #25D366; color: #fff; padding: 10px 22px; border-radius: 30px; font-size: 0.92rem; font-weight: 700; text-decoration: none; box-shadow: 0 3px 12px rgba(37,211,102,0.30); }
+    
+    .ios-guide { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 30px rgba(0,0,0,0.15); padding: 22px 24px 40px; z-index: 1000; font-family: "Poppins", sans-serif; max-height: 70vh; overflow-y: auto; }
+    .ios-guide .close-btn { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999; }
+    .ios-guide h3 { font-size: 1rem; font-weight: 700; color: #0a3d1f; margin-bottom: 14px; }
+    .ios-guide ol { padding-left: 20px; color: #444; font-size: 0.88rem; line-height: 1.8; }
+    .ios-guide li { margin-bottom: 10px; }
+    
+    .footer { text-align: center; padding: 12px; font-size: 0.72rem; color: #aaa; letter-spacing: 0.5px; }
+    
+    @media (max-width: 480px) {
+      .header-title { font-size: 1.45rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .problems-grid { grid-template-columns: 1fr; }
+      .body { padding: 20px 16px 28px; }
+      .logo-img { width: 90px; height: 90px; }
+      .button-group { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <img class="logo-img" alt="Logo" style="display:none;" />
+    <h1 class="header-title">तथास्तु वेलनेस सेंटर</h1>
+    <div class="coach-info">
+      <div class="coach-name">🏅 Wellness Coach : AMOL LAWATE</div>
+      <div class="coach-mobile">📞 <a href="tel:7568344237">7568344237</a></div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="section-title customer"><span class="icon">👤</span> Customer Details</div>
+    <div class="form-grid">
+      <div class="field full"><label>नाम / Name</label><input type="text" id="name" placeholder="पूरा नाम लिखें" /></div>
+      <div class="field full"><label>पता / Address</label><input type="text" id="address" placeholder="घर का पता लिखें" /></div>
+      <div class="field"><label>मोबाइल नंबर / Mobile</label><input type="tel" id="mobile" placeholder="10-digit number" maxlength="10" /></div>
+      <div class="field"><label>ईमेल / Email</label><input type="email" id="email" placeholder="example@email.com" /></div>
+      <div class="field"><label>ऊँचाई / Height (cm)</label><input type="number" id="height" placeholder="165" /></div>
+      <div class="field"><label>वजन / Weight (kg)</label><input type="number" id="weight" placeholder="60" /></div>
+    </div>
+
+    <div class="problem-box">
+      <div class="section-title problem" style="border-bottom-color:#f9d0e6;"><span class="icon">🩺</span> समस्या / Problem</div>
+      <div class="problems-grid" id="problemGrid">
+        <label class="prob-check"><input type="checkbox" value="वजन कम करना (Weight Loss)" /><span class="checkmark"></span><span class="prob-label">⚖️ वजन कम करना</span></label>
+        <label class="prob-check"><input type="checkbox" value="वजन बढ़ाना (Weight Gain)" /><span class="checkmark"></span><span class="prob-label">💪 वजन बढ़ाना</span></label>
+        <label class="prob-check"><input type="checkbox" value="कमजोरी (Weakness)" /><span class="checkmark"></span><span class="prob-label">😓 कमजोरी</span></label>
+        <label class="prob-check"><input type="checkbox" value="हड्डी की समस्या (Bone Problem)" /><span class="checkmark"></span><span class="prob-label">🦴 हड्डी की समस्या</span></label>
+        <label class="prob-check"><input type="checkbox" value="त्वचा की समस्या (Skin Problem)" /><span class="checkmark"></span><span class="prob-label">🌿 त्वचा की समस्या</span></label>
+      </div>
+      <div class="any-problem-row">
+        <span class="prob-label-inline">✍️ अन्य :</span>
+        <input type="text" id="anyProblem" placeholder="यहाँ लिखें..." />
+      </div>
+    </div>
+
+    <div class="button-group full">
+      <button class="submit-btn" onclick="submitForm()">📲 WhatsApp पर भेजें</button>
+    </div>
+    
+    <div class="button-group" id="installGroup">
+      <button class="install-btn" id="installBtn" onclick="installApp()">📱 App Install करें</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      ✅ आपकी जानकारी WhatsApp पर भेजी जा रही है!<br>
+      <span style="font-size:0.82rem;color:#0d6efd;">अमोल लावटे को जानकारी भेजी जा रही है।</span><br>
+      <a id="waLink" class="whatsapp-link" href="#" target="_blank">📲 WhatsApp खोलें</a>
+    </div>
+  </div>
+
+  <div class="footer">तथास्तु वेलनेस सेंटर &nbsp;·&nbsp; वेलनेस कोच: अमोल लावटे &nbsp;·&nbsp; 7568344237 🌿</div>
+</div>
+
+<!-- iOS Install Guide -->
+<div class="ios-guide" id="iosGuide">
+  <button class="close-btn" onclick="document.getElementById('iosGuide').style.display='none'">✕</button>
+  <h3>🍎 iPhone पर Install कैसे करें</h3>
+  <ol>
+    <li>नीचे Safari के <strong>Share</strong> बटन को दबाएं</li>
+    <li><strong>"Add to Home Screen"</strong> विकल्प को चुनें</li>
+    <li><strong>"Add"</strong> बटन को दबाएं</li>
+    <li>App आपके Home Screen पर दिखेगी! ✅</li>
+  </ol>
+</div>
+
+<script>
+  // Register Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed'));
+  }
+
+  // Install prompt handling
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  const installGroup = document.getElementById('installGroup');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.add('show');
+    console.log('Install prompt ready');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installBtn.classList.remove('show');
+    deferredPrompt = null;
+  });
+
+  // Check if already installed
+  window.addEventListener('load', () => {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+    if (!isStandalone) {
+      const isAndroid = /android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        setTimeout(() => {
+          if (!deferredPrompt) installBtn.classList.add('show');
+        }, 1500);
+      }
+    }
+  });
+
+  function installApp() {
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent.toLowerCase());
+    
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    } else if (isIOS) {
+      document.getElementById('iosGuide').style.display = 'block';
+    } else {
+      alert('📱 Install करने के लिए: Menu (⋮) > Add to Home Screen');
+    }
+  }
+
+  // Form submission
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    
+    if (!name) { alert('कृपया नाम लिखें'); return; }
+    if (!mobile || mobile.length !== 10) { alert('कृपया सही मोबाइल नंबर लिखें'); return; }
+
+    const address = document.getElementById('address').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const height = document.getElementById('height').value.trim();
+    const weight = document.getElementById('weight').value.trim();
+    const problems = Array.from(document.querySelectorAll('#problemGrid input:checked')).map(c => c.value);
+    const anyProb = document.getElementById('anyProblem').value.trim();
+
+    const msg = '🪷 *तथास्तु वेलनेस सेंटर*\n' +
+      '━━━━━━━━━━━━━━━━\n' +
+      '👤 *Customer Details*\n' +
+      '📛 नाम: ' + name + '\n' +
+      '🏠 पता: ' + (address || '-') + '\n' +
+      '📞 Mobile: ' + mobile + '\n' +
+      '📧 Email: ' + (email || '-') + '\n' +
+      '📏 Height: ' + (height || '-') + ' cm\n' +
+      '⚖️ Weight: ' + (weight || '-') + ' kg\n' +
+      '━━━━━━━━━━━━━━━━\n' +
+      '🩺 *समस्या / Problems*\n' +
+      (problems.length ? problems.join('\n') : 'कोई नहीं') + '\n' +
+      '✍️ अन्य: ' + (anyProb || '-') + '\n' +
+      '━━━━━━━━━━━━━━━━\n' +
+      '🌿 Swasth Raho, Khush Raho!';
+
+    const waURL = 'https://wa.me/917568344237?text=' + encodeURIComponent(msg);
+    document.getElementById('waLink').href = waURL;
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => { window.open(waURL, '_blank'); }, 600);
+  }
+
+  // Checkbox styling
+  document.querySelectorAll('.prob-check input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener('change', function() {
+      this.closest('.prob-check').style.borderColor = this.checked ? '#e03e7a' : '#f5c0d8';
+      this.closest('.prob-check').style.background = this.checked ? '#fff0f6' : '#fff';
+    });
+  });
+</script>
+
+</body>
+</html>
